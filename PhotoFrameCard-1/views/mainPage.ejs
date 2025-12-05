@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <title><%= pageTitle %></title>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="main-container">
+        <div class="headers">
+          <h2>Happy Memories...</h2>
+          <img
+            src="/images/oliveBranch.png"
+            alt="oliveBranch"
+            id="oliveBranch"
+          />
+        </div>
+
+        <div class="img-frame">
+          <div class="preview-container">
+            <img
+              src="<%=uploadedImage%>"
+              id="preview"
+              class="user-image"
+              alt="Preview"
+            />
+          </div>
+          <img
+            src="/images/frame.png"
+            alt="picture frame"
+            id="pic-frame"
+            class="frame-overlay"
+          />
+        </div>
+      </div>
+      <% if(!pdf) { %>
+      <a
+        href="/download-pdf/<%= cardID %>"
+        id="downloadCard"
+        class="btn-download"
+      >
+        Download file
+      </a>
+      <% } %>
+    </div>
+  </body>
+</html>
