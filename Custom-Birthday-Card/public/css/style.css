@@ -1,0 +1,184 @@
+@font-face {
+  font-family: "FrenchFont";
+  src: url("/font/Parisienne-Regular.ttf") format("truetype");
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-family: "FrenchFont", sans-serif;
+  overflow: hidden;
+  background: linear-gradient(174deg, #f7b5a9, #cddc3978);
+}
+
+.img-card {
+  width: 90vw;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.img-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.card {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.8);
+  position: relative;
+}
+#imgCard {
+  border: 3px solid #c47a6d;
+}
+#cardForm {
+  height: 40vh;
+  max-height: 500px;
+  position: absolute;
+  top: 43%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  gap: 10px;
+  flex-wrap: wrap;
+  overflow: visible;
+}
+#messageBox {
+  width: 100%;
+  height: auto;
+  overflow-y: auto;
+  max-height: 300px;
+  font-size: 1.6em;
+  padding: 10px;
+  border: none;
+  outline: none;
+  resize: none;
+  background: #f4eed7;
+  letter-spacing: 1px;
+  line-height: 1.6;
+  font-family: "FrenchFont", cursive;
+  text-align: center;
+  color: #61660b;
+  min-height: 6em;
+  resize: vertical;
+}
+
+#messageBox:focus {
+  border-bottom: 2px solid #df928a; /* Pink underline */
+  box-shadow: 0 2px 6px rgba(255, 105, 180, 0.4); /* Soft glow */
+  border-radius: 10px;
+}
+
+.btn-save,
+.btn-print {
+  padding: 5px;
+  font-family: "FrenchFont", cursive;
+  font-size: 1.6em;
+  font-weight: 600;
+  background: #61660b;
+  border: 2px solid #b48e6b;
+  color: white;
+  width: 100%;
+}
+@media (max-width: 768px) {
+  .card {
+    transform: scale(0.75);
+    transform-origin: top center;
+  }
+  .btn-save,
+  .btn-print {
+    font-size: 2em;
+  }
+  #messageBox {
+    font-size: 1.8em;
+  }
+  #cardForm {
+    top: 42%;
+  }
+}
+@media (max-width: 481px) {
+  .card {
+    transform: scale(0.94);
+    transform-origin: top center;
+  }
+  #cardForm {
+    height: auto;
+    width: 45vw;
+  }
+  #messageBox {
+    font-size: 1.3em;
+  }
+  #cardForm {
+    top: 46%;
+  }
+}
+@media (max-width: 375px) {
+  .card {
+    transform: scale(1.06);
+    transform-origin: top center;
+  }
+  .btn-save,
+  .btn-print {
+    font-size: 1.4em;
+  }
+  #messageBox {
+    font-size: 1.1em;
+  }
+  #cardForm {
+    top: 47%;
+  }
+}
+@media (max-width: 320px) {
+  .card {
+    transform: scale(1.1);
+    transform-origin: top center;
+  }
+  #messageBox {
+    font-size: 0.9em;
+  }
+  #cardForm {
+    top: 45%;
+  }
+}
+@media print {
+  .btn-save,
+  .btn-print {
+    display: none;
+  }
+
+  .card-container,
+  .card {
+    visibility: visible;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    box-sizing: border-box;
+    background: linear-gradient(174deg, #f7b5a9, #cddc3978);;
+  }
+  .card-container {
+    page-break-after: avoid;
+  }
+  #imgCard {
+    height: 100%;
+    box-shadow: none;
+  }
+  @page {
+    margin: 0;
+    size: A5 portrait;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+  }
+}
